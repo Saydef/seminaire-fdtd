@@ -1,0 +1,12 @@
+name: fdtd-course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - jupyterlab
+  - jupyterlab_rise
+  - numpy
+  - scipy
+  - matplotlib
+  - numba
+  - ipywidgets
