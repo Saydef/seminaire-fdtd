@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FDTD, chapitre 2 (étudiant)</title>
+<link rel="stylesheet" href="../vendor/polices.css"><link rel="stylesheet" href="../vendor/deck.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'},options:{enableMenu:false}};</script>
+<script defer src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="scene">
+<section class="slide titre" data-part="Ouverture" data-titre="Propager une onde en 1D, 2D et 3D"><h1>Propager une onde en 1D, 2D et 3D</h1><p class="sous">Exciter, border, chronométrer, vérifier</p>
+<p class="auteur">Séminaire doctoral FDTD, chapitre 2<br>Pr Soufiane El Adraoui<br>Département de Physique, Faculté des Sciences de Tétouan</p><div data-demo="couverture"></div></section>
+<section class="slide " data-part="Ouverture" data-titre="Le chapitre en un coup d’œil"><div class="rep">2.0.2</div><h2>Le chapitre en un coup d’œil</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>Partie</th>
+<th>Exposé et démo</th>
+<th>Atelier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Une dimension : modes, excitation, bords</td>
+<td>35 min</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Dispersion : temps physique et temps numérique</td>
+<td>12 min</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Deux dimensions : la nappe gaussienne</td>
+<td>10 min</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Source localisée : l’onde cylindrique</td>
+<td>10 min</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Trois dimensions : l’onde sphérique</td>
+<td>7 min</td>
+<td>à la maison</td>
+</tr>
+<tr>
+<td></td>
+<td><em>Pauses de réflexion (4 parmi 5)</em></td>
+<td>16 min</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>Pause</em></td>
+<td>10 min</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Bilan</td>
+<td>5 min</td>
+<td></td>
+</tr>
+</tbody>
+</table></section>
+<section class="slide schema" data-part="Ouverture" data-titre="Où en sommes-nous ?"><div class="rep">2.0.3</div><h2>Où en sommes-nous ?</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 250" class="fig" role="img" aria-label="Les quatre chapitres du séminaire" font-family="'Source Sans 3 Variable','Source Sans 3',Arial,sans-serif"><rect x="10" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="28.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">1</text><text x="28.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">De la nature</text><text x="28.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">à la grille</text><text x="28.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">modèle, dérivées,</text><text x="28.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">cellule de Yee, CFL</text><path d="M264.0 125.0 L296.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M296.0 125.0L286.0 120.5L286.0 129.5Z" fill="#5c6b73"/><rect x="300" y="14" width="252" height="222" rx="6" fill="#0e4a56"/><text x="318.0" y="58.0" text-anchor="start" fill="#fff" font-size="32" font-weight="700">2</text><text x="318.0" y="100.0" text-anchor="start" fill="#fff" font-size="22" font-weight="700">Propager une onde</text><text x="318.0" y="126.8" text-anchor="start" fill="#fff" font-size="22" font-weight="700">en 1D, 2D, 3D</text><text x="318.0" y="176.0" text-anchor="start" fill="#d5e4e7" font-size="18" font-weight="400">excitation, bords,</text><text x="318.0" y="198.0" text-anchor="start" fill="#d5e4e7" font-size="18" font-weight="400">dispersion, sphère</text><path d="M554.0 125.0 L586.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M586.0 125.0L576.0 120.5L576.0 129.5Z" fill="#5c6b73"/><rect x="590" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="608.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">3</text><text x="608.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">Sources, milieux</text><text x="608.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">et lame</text><text x="608.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">signal, isotrope,</text><text x="608.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">absorbant, R T A</text><path d="M844.0 125.0 L876.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M876.0 125.0L866.0 120.5L866.0 129.5Z" fill="#5c6b73"/><rect x="880" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="898.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">4</text><text x="898.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">Cristaux et</text><text x="898.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">milieux aimantés</text><text x="898.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">anisotropie,</text><text x="898.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">Faraday, Kerr</text></svg></section>
+<section class="slide dense" data-part="Une dimension" data-titre="Passer aux modes : 2D"><div class="rep">2.1.1</div><h2>Passer aux modes : 2D</h2><p>Si rien ne varie selon $z$, on barre tous les $\partial_z$. <strong>Deux groupes de trois, sans terme commun :</strong></p>
+<div class="deux">
+<div>
+<h3>Mode TM$_z$ : $E_z,\ H_x,\ H_y$</h3>
+<p>$$\frac{\partial H_x}{\partial t}=-\frac1\mu\frac{\partial E_z}{\partial y}$$</p>
+<p>$$\frac{\partial H_y}{\partial t}=\frac1\mu\frac{\partial E_z}{\partial x}$$</p>
+<p>$$\frac{\partial E_z}{\partial t}=\frac1\varepsilon\left(\frac{\partial H_y}{\partial x}-\frac{\partial H_x}{\partial y}\right)$$</p>
+</div>
+<div>
+<h3>Mode TE$_z$ : $H_z,\ E_x,\ E_y$</h3>
+<p>$$\frac{\partial E_x}{\partial t}=\frac1\varepsilon\frac{\partial H_z}{\partial y}$$</p>
+<p>$$\frac{\partial E_y}{\partial t}=-\frac1\varepsilon\frac{\partial H_z}{\partial x}$$</p>
+<p>$$\frac{\partial H_z}{\partial t}=\frac1\mu\left(\frac{\partial E_x}{\partial y}-\frac{\partial E_y}{\partial x}\right)$$</p>
+</div>
+</div></section>
+<section class="slide " data-part="Une dimension" data-titre="Du mode TMz au couple 1D"><div class="rep">2.1.2</div><h2>Du mode TMz au couple 1D</h2><p>Si rien ne varie non plus selon $y$, on barre les $\partial_y$. $H_x$ ne change plus. Il reste le couple $(E_z,H_y)$ :</p>
+<p>$$\boxed{\frac{\partial H_y}{\partial t}=\frac1\mu\frac{\partial E_z}{\partial x}}\qquad\qquad\boxed{\frac{\partial E_z}{\partial t}=\frac1\varepsilon\frac{\partial H_y}{\partial x}}$$</p>
+<p>Chaque champ change dans le temps là où l’autre varie dans l’espace.</p></section>
+<section class="slide reflexion" data-part="Une dimension" data-titre="Que perd-on en supprimant une dimension ?"><div class="rep">Pause de réflexion 1</div><h2>Que perd-on en supprimant une dimension ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide " data-part="Une dimension" data-titre="La grille de Yee en 1D"><div class="rep">2.1.4</div><h2>La grille de Yee en 1D</h2><div class="deux large">
+<div>
+<p><svg viewBox="0 0 640 400" class="fig" role="img" aria-label="Grille de Yee en espace et en temps"><line x1="80" x2="620" y1="330" y2="330" stroke="#dde4e6"/><line x1="80" x2="620" y1="220" y2="220" stroke="#dde4e6"/><line x1="80" x2="620" y1="110" y2="110" stroke="#dde4e6"/><line x1="110" x2="110" y1="50" y2="350" stroke="#dde4e6"/><line x1="230" x2="230" y1="50" y2="350" stroke="#dde4e6"/><line x1="350" x2="350" y1="50" y2="350" stroke="#dde4e6"/><line x1="470" x2="470" y1="50" y2="350" stroke="#dde4e6"/><line x1="590" x2="590" y1="50" y2="350" stroke="#dde4e6"/><path d="M230 316 L280.0 291.0" stroke="#0e4a56" stroke-width="3" marker-end="url(#f)"/><path d="M350 316 L300.0 291.0" stroke="#0e4a56" stroke-width="3" marker-end="url(#f)"/><path d="M290.0 261.0 L340 236" stroke="#9b2c3f" stroke-width="3" marker-end="url(#g)"/><path d="M410.0 261.0 L360 236" stroke="#9b2c3f" stroke-width="3" marker-end="url(#g)"/><circle cx="110" cy="330" r="10" fill="#0e4a56"/><circle cx="230" cy="330" r="10" fill="#0e4a56"/><circle cx="350" cy="330" r="10" fill="#0e4a56"/><circle cx="470" cy="330" r="10" fill="#0e4a56"/><circle cx="590" cy="330" r="10" fill="#0e4a56"/><circle cx="110" cy="220" r="10" fill="#0e4a56"/><circle cx="230" cy="220" r="10" fill="#0e4a56"/><circle cx="350" cy="220" r="10" fill="#0e4a56"/><circle cx="470" cy="220" r="10" fill="#0e4a56"/><circle cx="590" cy="220" r="10" fill="#0e4a56"/><circle cx="110" cy="110" r="10" fill="#0e4a56"/><circle cx="230" cy="110" r="10" fill="#0e4a56"/><circle cx="350" cy="110" r="10" fill="#0e4a56"/><circle cx="470" cy="110" r="10" fill="#0e4a56"/><circle cx="590" cy="110" r="10" fill="#0e4a56"/><rect x="161.0" y="266.0" width="18" height="18" fill="#9b2c3f"/><rect x="281.0" y="266.0" width="18" height="18" fill="#9b2c3f"/><rect x="401.0" y="266.0" width="18" height="18" fill="#9b2c3f"/><rect x="521.0" y="266.0" width="18" height="18" fill="#9b2c3f"/><rect x="161.0" y="156.0" width="18" height="18" fill="#9b2c3f"/><rect x="281.0" y="156.0" width="18" height="18" fill="#9b2c3f"/><rect x="401.0" y="156.0" width="18" height="18" fill="#9b2c3f"/><rect x="521.0" y="156.0" width="18" height="18" fill="#9b2c3f"/><text x="62" y="336" text-anchor="end" class="l">n</text><text x="62" y="281.0" text-anchor="end" class="l">n+½</text><text x="62" y="226" text-anchor="end" class="l">n+1</text><text x="62" y="171.0" text-anchor="end" class="l">n+3/2</text><text x="62" y="116" text-anchor="end" class="l">n+2</text><text x="110" y="378" text-anchor="middle" class="l">i−1</text><text x="230" y="378" text-anchor="middle" class="l">i</text><text x="350" y="378" text-anchor="middle" class="l">i+1</text><text x="470" y="378" text-anchor="middle" class="l">i+2</text><text x="590" y="378" text-anchor="middle" class="l">i+3</text><circle cx="150" cy="22" r="10" fill="#0e4a56"/><text x="170" y="29" class="l">Ez aux nœuds</text><rect x="360" y="13" width="18" height="18" fill="#9b2c3f"/><text x="388" y="29" class="l">Hy entre les nœuds</text><defs><marker id="f" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#0e4a56"/></marker><marker id="g" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#9b2c3f"/></marker></defs></svg></p>
+</div>
+<div>
+<ul>
+<li>$E_z$ est aux nœuds, aux instants entiers.</li>
+<li>$H_y$ est entre les nœuds, aux instants demi-entiers.</li>
+<li>Toutes les différences sont <strong>centrées</strong>, donc d’ordre 2.</li>
+<li>$E$ puis $H$ avancent à saute-mouton.</li>
+</ul>
+<p>En mémoire : <code>Ez</code> a $N+1$ valeurs, <code>Hy</code> en a $N$.</p>
+</div>
+</div></section>
+<section class="slide " data-part="Une dimension" data-titre="Les deux mises à jour"><div class="rep">2.1.5</div><h2>Les deux mises à jour</h2><p>$$H_y\Big|_{i+\frac12}^{n+\frac12}=H_y\Big|_{i+\frac12}^{n-\frac12}+\frac{\Delta t}{\mu_0\Delta x}\left(E_z\Big|_{i+1}^{n}-E_z\Big|_{i}^{n}\right)$$</p>
+<p>$$E_z\Big|_{i}^{n+1}=E_z\Big|_{i}^{n}+\frac{\Delta t}{\varepsilon_0\Delta x}\left(H_y\Big|_{i+\frac12}^{n+\frac12}-H_y\Big|_{i-\frac12}^{n+\frac12}\right)$$</p>
+<p><strong>Champ futur = champ passé + coefficient × différence de l’autre champ.</strong></p>
+<p>La première formule fournit tous les $H_y$. La seconde ne fournit pas $E_z$ aux deux extrémités : il y manque un voisin.</p></section>
+<section class="slide dense" data-part="Une dimension" data-titre="Les champs d’excitation"><div class="rep">2.1.6</div><h2>Les champs d’excitation</h2><p><strong>Champ initial</strong>, onde vers $+x$ :</p>
+<p>$$E_z(x,0)=e^{-\left(\frac{x-x_0}{w}\right)^2}\qquad H_y(x,-\tfrac{\Delta t}2)=-\frac1{\eta_0}e^{-\left(\frac{x-x_0+c\Delta t/2}{w}\right)^2}$$</p>
+<p><strong>Courant imposé</strong>, à chaque pas :</p>
+<p>$$E_z^{n+1}(i)\leftarrow E_z^{n+1}(i)-\frac{\Delta t}{\varepsilon_0}J_z^{n+\frac12}\qquad\Longrightarrow\qquad|E_z|=\frac{\eta_0J_z\Delta x}2$$</p>
+<p><strong>Signal</strong> : $g(t)=e^{-\left(\frac{t-t_0}\tau\right)^2}$, avec $t_0\ge4\tau$, ou $g(t)=r(t)\sin2\pi ft$ à montée douce.</p>
+<p>En 2D : la nappe, puis un nœud (fil). En 3D : une arête (dipôle).</p></section>
+<section class="slide " data-part="Une dimension" data-titre="Propagation gaussienne en espace libre"><div class="rep">2.1.7</div><h2>Propagation gaussienne en espace libre</h2><div data-demo="propagation"></div></section>
+<section class="slide dense" data-part="Une dimension" data-titre="Trois frontières : PEC, PMC, Mur"><div class="rep">2.1.8</div><h2>Trois frontières : PEC, PMC, Mur</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>PEC</th>
+<th>PMC</th>
+<th>Mur (1<sup>er</sup> ordre)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signification</td>
+<td>métal parfait</td>
+<td>mur magnétique, plan de symétrie</td>
+<td>espace ouvert</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>$E_t=0$</td>
+<td>$H_t=0$</td>
+<td>onde sortante seule</td>
+</tr>
+<tr>
+<td>Au nœud 0</td>
+<td>$E_0=0$</td>
+<td>$H_{-\frac12}=-H_{\frac12}$</td>
+<td>$E_0^{n+1}=E_1^{n}+\frac{S-1}{S+1}\left(E_1^{n+1}-E_0^{n}\right)$</td>
+</tr>
+</tbody>
+</table>
+<p class="q">Pour chacune : quel signe pour Γ<sub>E</sub> et pour Γ<sub>H</sub> ? Sur la paroi, lequel des deux champs double ?</p></section>
+<section class="slide " data-part="Une dimension" data-titre="Voir les trois frontières"><div class="rep">2.1.9</div><h2>Voir les trois frontières</h2><div data-demo="bords"></div></section>
+<section class="slide reflexion" data-part="Une dimension" data-titre="Une fiction peut-elle produire des résultats vrais ?"><div class="rep">Pause de réflexion 2</div><h2>Une fiction peut-elle produire des résultats vrais ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide mission" data-part="Une dimension" data-titre="À vous : missions 2.1 à 2.6"><div class="rep">2.1.11</div><h2>À vous : missions 2.1 à 2.6</h2><p class="duree">35 min · atelier 2, partie A</p>
+
+<ol>
+<li>Écrire <code>maj_H</code> et <code>maj_E</code>.</li>
+<li>Écrire les <strong>champs d’excitation</strong> : impulsion, gaussienne, sinusoïde.</li>
+<li>Écrire les trois frontières, puis mesurer $\Gamma_E$.</li>
+<li>Vérifier une amplitude : $|E_z|_{max}=\eta_0J_z\Delta x/2$.</li>
+<li>Franchir la limite $S=1$.</li>
+</ol>
+<p class="q">Prédiction : entre un PEC et un PMC, après combien d’allers-retours l’onde retrouve-t-elle son signe ?</p></section>
+<section class="slide " data-part="Dispersion" data-titre="La grille a sa propre vitesse"><div class="rep">2.2.1</div><h2>La grille a sa propre vitesse</h2><p>Pour $N_\lambda$ cellules par longueur d’onde, le nombre d’onde sur la grille $\tilde k$ vérifie</p>
+<p>$$\sin\!\left(\frac{\pi S}{N_\lambda}\right)=S\,\sin\!\left(\frac{\tilde k\Delta x}{2}\right)$$</p>
+<table>
+<thead>
+<tr>
+<th>Retard relatif à $c$, pour $S=0{,}5$</th>
+<th>$N_\lambda=5$</th>
+<th>$10$</th>
+<th>$20$</th>
+<th>$40$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase, $1-\tilde v_p/c$</td>
+<td>5,7 %</td>
+<td>1,27 %</td>
+<td>0,31 %</td>
+<td>0,08 %</td>
+</tr>
+<tr>
+<td>Groupe, $1-\tilde v_g/c$</td>
+<td>17,3 %</td>
+<td>3,8 %</td>
+<td>0,93 %</td>
+<td>0,23 %</td>
+</tr>
+</tbody>
+</table>
+<p>Doubler $N_\lambda$ divise l’erreur par 4 : c’est l’ordre 2 du chapitre 1. À $S=1$ en 1D, l’erreur est nulle.</p></section>
+<section class="slide " data-part="Dispersion" data-titre="Course entre l’onde physique et l’onde numérique"><div class="rep">2.2.2</div><h2>Course entre l’onde physique et l’onde numérique</h2><div data-demo="paquet"></div></section>
+<section class="slide reflexion" data-part="Dispersion" data-titre="La grille est-elle un milieu ?"><div class="rep">Pause de réflexion 3</div><h2>La grille est-elle un milieu ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide mission" data-part="Dispersion" data-titre="À vous : missions 2.7 et 2.8"><div class="rep">2.2.4</div><h2>À vous : missions 2.7 et 2.8</h2><p class="duree">10 min · atelier 2, partie B</p>
+
+<ol>
+<li>Écrire $\tilde v_p/c$ et $\tilde v_g/c$ sur la grille.</li>
+<li>Chronométrer un paquet d’ondes entre deux sondes distantes de 600 cellules.</li>
+</ol>
+<p class="q">Prédiction à écrire d’abord : le paquet numérique arrive-t-il avant ou après l’onde physique ?</p></section>
+<section class="slide " data-part="Deux dimensions" data-titre="Maxwell en 2D : le mode TMz"><div class="rep">2.3.1</div><h2>Maxwell en 2D : le mode TMz</h2><p>Si rien ne varie selon $z$, trois champs suffisent : $E_z$, $H_x$, $H_y$.</p>
+<p>$$\frac{\partial H_x}{\partial t}=-\frac1\mu\frac{\partial E_z}{\partial y}\qquad\frac{\partial H_y}{\partial t}=\frac1\mu\frac{\partial E_z}{\partial x}\qquad\frac{\partial E_z}{\partial t}=\frac1\varepsilon\left(\frac{\partial H_y}{\partial x}-\frac{\partial H_x}{\partial y}\right)$$</p>
+<ul>
+<li><code>Ez[i, j]</code> aux nœuds, <code>Hx</code> entre les nœuds en $y$, <code>Hy</code> entre les nœuds en $x$.</li>
+<li>Par rapport à la 1D : un champ et une différence de plus.</li>
+<li>Stabilité : $S\le1/\sqrt2$.</li>
+</ul>
+<p>$E_z(x,y)$ est une fonction de deux variables : on peut la voir comme un <strong>relief</strong>.</p></section>
+<section class="slide " data-part="Deux dimensions" data-titre="Le tapis en mouvement"><div class="rep">2.3.2</div><h2>Le tapis en mouvement</h2><div data-demo="nappe"></div></section>
+<section class="slide mission" data-part="Deux dimensions" data-titre="À vous : missions 2.9 à 2.11"><div class="rep">2.3.3</div><h2>À vous : missions 2.9 à 2.11</h2><p class="duree">15 min · atelier 2, partie C</p>
+
+<ol>
+<li>Compléter <code>maj_H_2d</code> et <code>rotationnel_z</code>.</li>
+<li>Comparer la coupe 2D au code 1D, au même $S$.</li>
+<li>Changer les bords latéraux, puis la largeur du front.</li>
+</ol>
+<p class="q">Prédiction à écrire d’abord : quel écart attendez-vous entre la 2D et la 1D ?</p></section>
+<section class="slide " data-part="Source localisée" data-titre="L’onde cylindrique"><div class="rep">2.4.1</div><h2>L’onde cylindrique</h2><div data-demo="cylindre"></div></section>
+<section class="slide mission" data-part="Source localisée" data-titre="À vous : missions 2.12 à 2.14"><div class="rep">2.4.2</div><h2>À vous : missions 2.12 à 2.14</h2><p class="duree">15 min · atelier 2, partie D</p>
+
+<ol>
+<li>Ajouter la source sur un nœud.</li>
+<li>Mesurer la pente de l’amplitude en log-log.</li>
+<li>Relancer avec $N_\lambda=5$ et observer la forme des fronts.</li>
+</ol>
+<p class="q">Prédiction à écrire d’abord : quelle pente, et dans quelle direction l’onde est-elle la plus lente ?</p></section>
+<section class="slide " data-part="Trois dimensions" data-titre="L’onde sphérique dans un cube"><div class="rep">2.5.1</div><h2>L’onde sphérique dans un cube</h2><div data-demo="sphere"></div></section>
+<section class="slide mission" data-part="Trois dimensions" data-titre="Pour finir : missions 2.15 à 2.17"><div class="rep">2.5.2</div><h2>Pour finir : missions 2.15 à 2.17</h2><p class="duree">15 min, ou à la maison · atelier 2, partie E</p>
+
+<ol>
+<li>Compléter deux des six équations de Yee : $H_y$ et $E_z$.</li>
+<li>Prévoir la loi de décroissance, puis la mesurer.</li>
+<li>Produire l’animation du cube.</li>
+</ol>
+<p class="q">Prédiction : l’onde a-t-elle la même intensité dans toutes les directions ?</p></section>
+<section class="slide reflexion" data-part="Trois dimensions" data-titre="Une antenne peut-elle rayonner de la même façon partout ?"><div class="rep">Pause de réflexion 4</div><h2>Une antenne peut-elle rayonner de la même façon partout ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide reflexion" data-part="Bilan" data-titre="Que prouve une simulation ?"><div class="rep">Pause de réflexion 5</div><h2>Que prouve une simulation ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide " data-part="Bilan" data-titre="À retenir"><div class="rep">2.6.2</div><h2>À retenir</h2><ul>
+<li>Chaque invariance supplémentaire simplifie le modèle : 3D, TM$_z$ et TE$_z$, puis le couple 1D.</li>
+<li>On excite par un <strong>champ initial</strong> ou par un <strong>courant</strong> ajouté à chaque pas.</li>
+<li>Le bord est un choix : PEC, PMC ou Mur.</li>
+<li>La grille <strong>ralentit</strong> les ondes : erreur en $1/N_\lambda^2$, qui s’accumule.</li>
+<li>Amplitude : constante, $1/\sqrt\rho$, $1/r$ pour une onde plane, cylindrique, sphérique.</li>
+<li>Un résultat se donne avec sa <strong>référence</strong> et son <strong>écart chiffré</strong>.</li>
+</ul>
+<p><strong>Avant le chapitre 3</strong> : prédire $\Gamma$ et $T$ pour une face vide-verre d’indice 2.</p></section>
+</div>
+<div id="barre"><button id="av" aria-label="Diapositive précédente">◀</button><button id="ap" aria-label="Diapositive suivante">▶</button><span id="parties"></span><span id="num"></span><span id="aide">G : sommaire · F : plein écran</span></div>
+<nav id="sommaire" aria-label="Sommaire"></nav>
+
+<script src="../vendor/sims.js"></script><script src="../vendor/deck.js"></script></body></html>

@@ -44,3 +44,7 @@ let x0=null;addEventListener('touchstart',e=>{x0=e.target.closest('.demo')?null:
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)va(i+(d<0?1:-1));x0=null;},{passive:true});
 taille();const h=location.hash.match(/s(\d+)/);va(h?+h[1]-1:0);window.VA=va;
 })();
+
+/* pause de réflexion : compte à rebours, un clic lance ou arrête */
+document.querySelectorAll('.minuteur').forEach(b=>{let r=+b.dataset.s,h=null;const f=()=>{b.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');b.classList.toggle('fini',r===0);};b.setAttribute('aria-label','Compte à rebours');
+  b.onclick=e=>{e.stopPropagation();b.blur();if(h){clearInterval(h);h=null;b.classList.remove('va');return;}if(r===0)r=+b.dataset.s;b.classList.add('va');f();h=setInterval(()=>{r--;f();if(r<=0){clearInterval(h);h=null;b.classList.remove('va');}},1000);};});

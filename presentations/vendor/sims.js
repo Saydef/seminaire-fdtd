@@ -352,6 +352,43 @@ D.sphere=root=>{const u=cadre(root,880,556),{x}=u,N=61,c=30,S=.5,o={az:.62,el:.4
     const A=axes(x,{x:56,y:384,w:800,h:122},{x0:0,x1:30,y0:-1.15,y1:1.15,xt:[0,10,20,30],yt:[-1,0,1],xl:'coupe selon x, depuis la source : r / Δx',yl:''});ligne(x,A,28,i=>2+i,i=>Math.max(-1.1,Math.min(1.1,E[(c+2+i)*a+c*N+c]*8/pic)),C.navy,2.4);
     if(src==='sin'&&b==='MUR')[1,-1].forEach(q=>ligne(x,A,23,i=>7+i,i=>q*8/(7+i),'#a37a24',2,[6,4]));
     L.innerHTML=b==='PEC'?'Le cube est une cavité : l’onde revient et interfère.':g==='em'?'Fronts sphériques, mais rien le long de <b>z</b>, l’axe du courant.':'Même intensité dans toutes les directions.';L.innerHTML+='<br>Pas n = <b>'+s.k+'</b>.'+(src==='sin'&&b==='MUR'?' Tirets : enveloppe en 1/<i>r</i>.':' Cercle : <i>r = ct</i>.');}};};
+/* ---------- chapitre 3 : signaux, injection, spectre ---------- */
+D.signaux=root=>{const u=cadre(root,880,556),{x}=u;let ty='g',fm=20,f0=10,t=0;const q=Math.sqrt(Math.log(10))/Math.PI;
+  u.choix('Signal',[['g','Gaussienne'],['d','Dérivée']],ty,v=>maj(v));const d2=u.p.lastChild.querySelector('.seg');
+  [['m','Modulée'],['s','Sinusoïde']].forEach(([k,n])=>{const b=el('button','',d2,n);b.type='button';b.onclick=()=>maj(k);});d2.style.flexWrap='wrap';[...d2.children].forEach((b,i)=>{b.style.flex='1 0 45%';b.onclick=()=>maj('gdms'[i]);});
+  const L1=u.curseur('Fréquence à 10 % : <i>f</i><sub>max</sub> =',4,30,1,fm,v=>v+' GHz',v=>{fm=v;}),L2=u.curseur('Porteuse <i>f</i><sub>0</sub> =',2,25,1,f0,v=>v+' GHz',v=>{f0=v;});
+  function maj(k){ty=k;[...d2.children].forEach((b,i)=>b.classList.toggle('on','gdms'[i]===k));L1.parentNode.style.display=k==='s'?'none':'';L2.parentNode.style.display=k==='m'||k==='s'?'':'none';}
+  const o=u.lecture();maj('g');
+  return{sim:()=>({ty}),trace(){vide(u);const tau=q/fm*(ty==='m'?3:1),T=ty==='s'?1:Math.max(.12,4.5*tau),g=s=>{const v=s/tau,e=Math.exp(-v*v);return ty==='g'?e:ty==='d'?-Math.sqrt(2*Math.E)*v*e:ty==='m'?e*Math.sin(2*Math.PI*f0*s):(s<-T*.5?Math.sin(Math.PI*(s+T)/T)**2:1)*Math.sin(2*Math.PI*f0*s);};
+    const A=axes(x,{x:56,y:40,w:800,h:190},{x0:-T*1000,x1:T*1000,y0:-1.1,y1:1.1,xt:[-T*1000,-T*500,0,T*500,T*1000],xf:v=>Math.round(v),yt:[-1,0,1],xl:'temps, en picosecondes',yl:'g(t)'});ligne(x,A,900,i=>(-T+2*T*i/899)*1000,i=>g(-T+2*T*i/899),C.navy,2.8);
+    const n=600,F=[];let m=0;for(let k=0;k<=140;k++){const f=35*k/140;let r=0,i=0;for(let p=0;p<n;p++){const s=-T+2*T*p/(n-1),v=g(s);r+=v*Math.cos(2*Math.PI*f*s);i+=v*Math.sin(2*Math.PI*f*s);}F.push(Math.hypot(r,i));m=Math.max(m,F[k]);}
+    const S=axes(x,{x:56,y:310,w:800,h:190},{x0:0,x1:35,y0:0,y1:1.08,xt:[0,5,10,15,20,25,30,35],yt:[0,.1,.5,1],xl:'fréquence, en GHz',yl:'module du spectre'});ligne(x,S,141,k=>35*k/140,k=>F[k]/m,C.or,3);x.strokeStyle=C.green;x.setLineDash([6,5]);x.lineWidth=1.6;x.beginPath();x.moveTo(S.X(0),S.Y(.1));x.lineTo(S.X(35),S.Y(.1));x.stroke();x.setLineDash([]);
+    o.innerHTML={g:'τ = <b>'+fr(tau*1000,1)+' ps</b>. Plus l’impulsion est brève, plus la bande est large.',d:'Rien à fréquence nulle : pas de charge résiduelle.',m:'Une bande étroite autour de <b>'+f0+' GHz</b>.',s:'Une seule fréquence. La montée douce évite d’en exciter d’autres.'}[ty];}};};
+D.injection=root=>{const u=cadre(root,880,556),{x}=u,N=401,i0=130,S=.5,R=['Dure : on impose E','Souple : on ajoute un courant','D’un seul côté : champ total, champ diffusé'];let s,mir=true;
+  const g=n=>Math.exp(-(((n-90)/26)**2)),init=()=>{s=[0,1,2].map(()=>({E:new Float64Array(N),H:new Float64Array(N-1)}));s.k=0;};
+  u.choix('À droite',[['m','Miroir'],['o','Ouvert']],'m',v=>{mir=v==='m';init();});u.boutons(init);const o=u.lecture();init();
+  return{sim:()=>s,image(){for(let p=0;p<3;p++){s.forEach((q,t)=>{const{E,H}=q,a=E[0],b=E[1],c=E[N-1],d=E[N-2],m=(S-1)/(S+1);for(let i=0;i<N-1;i++)H[i]+=S*(E[i+1]-E[i]);if(t===2)H[i0-1]-=S*g(s.k);for(let i=1;i<N-1;i++)E[i]+=S*(H[i]-H[i-1]);
+      if(t===0)E[i0]=g(s.k);else if(t===1)E[i0]+=2*S*g(s.k);else E[i0]+=S*g(s.k+.5+.5/S);E[0]=b+m*(E[1]-a);if(!mir)E[N-1]=d+m*(E[N-2]-c);else E[N-1]=0;});s.k++;}if(s.k>1500)init();},
+    trace(){vide(u);s.forEach((q,t)=>{const A=axes(x,{x:56,y:34+t*176,w:800,h:122},{x0:0,x1:400,y0:-1.25,y1:1.25,xt:t===2?[0,i0,400]:[],xf:v=>v===i0?'source':v,yt:[-1,0,1],xl:t===2?'position x / Δx':'',yl:''});
+      x.fillStyle='rgba(155,44,63,.07)';if(t===2)x.fillRect(A.X(0),34+t*176,A.X(i0)-A.X(0),122);x.strokeStyle=C.or;x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.moveTo(A.X(i0),34+t*176);x.lineTo(A.X(i0),156+t*176);x.stroke();x.setLineDash([]);if(mir){x.fillStyle=C.navy;x.fillRect(A.X(400),34+t*176,9,122);}
+      ligne(x,A,N,i=>i,i=>q.E[i],C.navy,2.8);x.font='600 18px '+F;x.fillStyle=C.ink;x.textAlign='left';x.textBaseline='alphabetic';x.fillText(R[t],62,26+t*176);});
+      o.innerHTML='Pas n = <b>'+s.k+'</b><br>'+(s.k<330?'Les deux premières émettent des deux côtés.':mir?'L’onde revient du miroir : la source dure la renvoie, les deux autres la laissent passer.':'Bord ouvert : rien ne revient.');}};};
+D.spectre=root=>{const u=cadre(root,880,556),{x}=u,h=.25e-3,c0=299792458,S=.9,i0=50,i1=120,NF=81,fmx=20;let er=4,sg=.5,d=10,s;const e0=8.8541878e-12,E0=376.73,tau=Math.sqrt(Math.log(10))/(Math.PI*20e9),dt=S*h/c0;
+  const g=n=>Math.exp(-(((n*dt-4.5*tau)/tau)**2));
+  const init=()=>{const e=Math.round(d*1e-3/h),n=i1+e+90,ca=[],cb=[];for(let i=0;i<n;i++){const w=i<i1||i>i1+e?0:i===i1||i===i1+e?.5:1,ep=1+w*(er-1),p=w*sg*dt/(2*e0*ep);ca.push((1-p)/(1+p));cb.push(S/ep/(1+p));}
+    s={e,n,ca,cb,E:new Float64Array(n),H:new Float64Array(n-1),k:0,I:[],R:[],T:[]};for(let f=0;f<NF;f++){s.I.push([0,0]);s.R.push([0,0]);s.T.push([0,0]);}
+    s.th=[];for(let q=0;q<=240;q++){const f=Math.max(1e3,q/240*fmx*1e9),w=2*Math.PI*f;let nn=[er,-sg/(w*e0)];const r=Math.hypot(...nn),a=Math.sqrt((r+nn[0])/2),b=-Math.sqrt((r-nn[0])/2);const ph=[w*a*d*1e-3/c0,w*b*d*1e-3/c0],co=[Math.cos(ph[0])*Math.cosh(ph[1]),-Math.sin(ph[0])*Math.sinh(ph[1])],si=[Math.sin(ph[0])*Math.cosh(ph[1]),Math.cos(ph[0])*Math.sinh(ph[1])],js=[-si[1],si[0]],B=cd(js,[a,b]),Cc=cm(js,[a,b]),D_=[2*co[0]+B[0]+Cc[0],2*co[1]+B[1]+Cc[1]],rr=cd([B[0]-Cc[0],B[1]-Cc[1]],D_),tt=cd([2,0],D_),R=Math.hypot(...rr)**2,T=Math.hypot(...tt)**2;s.th.push([R,T,1-R-T]);}};
+  u.p.classList.add('serre');u.curseur('Permittivité ε<sub>r</sub> =',1,9,.5,er,v=>fr(v,1),v=>{er=v;init();});u.curseur('Conductivité σ =',0,4,.1,sg,v=>fr(v,1)+' S/m',v=>{sg=v;init();});u.curseur('Épaisseur <i>d</i> =',2,20,1,d,v=>v+' mm',v=>{d=v;init();});
+  u.boutons(init);const o=u.lecture();init();const add=(A,v)=>{if(Math.abs(v)<1e-9)return;for(let f=0;f<NF;f++){const w=2*Math.PI*f/(NF-1)*fmx*1e9*s.k*dt;A[f][0]+=v*Math.cos(w);A[f][1]-=v*Math.sin(w);}};
+  return{sim:()=>s,image(){for(let p=0;p<6&&s.k<4200;p++){const{E,H,n,ca,cb}=s,m=(S-1)/(S+1),a=E[0],b=E[1],c=E[n-1],q=E[n-2];for(let i=0;i<n-1;i++)H[i]+=S*(E[i+1]-E[i]);H[i0-1]-=S*g(s.k);for(let i=1;i<n-1;i++)E[i]=ca[i]*E[i]+cb[i]*(H[i]-H[i-1]);E[i0]+=S*g(s.k+.5+.5/S);E[0]=b+m*(E[1]-a);E[n-1]=q+m*(E[n-2]-c);
+      add(s.I,g(s.k));add(s.R,E[20]);add(s.T,E[n-20]);s.k++;}},
+    trace(){vide(u);const A=axes(x,{x:56,y:30,w:800,h:110},{x0:0,x1:s.n-1,y0:-1.15,y1:1.15,xt:[],yt:[-1,0,1],xl:'',yl:'champ dans l’espace'});x.fillStyle='rgba(14,74,86,.12)';x.fillRect(A.X(i1),30,A.X(i1+s.e)-A.X(i1),110);ligne(x,A,s.n,i=>i,i=>s.E[i],C.navy,2.6);
+      const B=axes(x,{x:56,y:196,w:800,h:300},{x0:0,x1:fmx,y0:0,y1:1.02,xt:[0,2.5,5,7.5,10,12.5,15,17.5,20],xf:v=>String(v).replace('.',','),yt:[0,.25,.5,.75,1],xl:'fréquence, en GHz',yl:'fraction de la puissance'}),co=[C.or,C.navy,C.green],P=(a,f)=>a[f][0]**2+a[f][1]**2;
+      for(let q=0;q<3;q++)ligne(x,B,241,i=>i/240*fmx,i=>s.th[i][q],'#1b2733',1.3,[6,5]);let em=0;
+      const v=f=>{const i=P(s.I,f)||1e-30,r=P(s.R,f)/i,t=P(s.T,f)/i;return[r,t,1-r-t];};if(s.k>300)for(let q=0;q<3;q++)ligne(x,B,NF,f=>f/(NF-1)*fmx,f=>Math.max(0,Math.min(1.02,v(f)[q])),co[q],3);
+      if(s.k>300)for(let f=0;f<NF;f++){const w=v(f),t=s.th[f*3];for(let q=0;q<3;q++)em=Math.max(em,Math.abs(w[q]-t[q]));}
+      legende(x,60,546,[['R',co[0]],['T',co[1]],['A',co[2]],['analytique','#1b2733',[6,5]]]);
+      o.innerHTML='Pas n = <b>'+s.k+'</b><br>'+(s.k>300?'Écart maximal à l’analytique : <b>'+fr(em,3)+'</b>':'L’impulsion arrive…')+'<br>Les courbes se construisent pendant que les échos sortent.';}};};
 /* polarisation le long de z : états de Jones analytiques */
 const cx=(r,i)=>[r,i],cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cj=f=>[Math.cos(f),Math.sin(f)],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
 const inst=(a,f)=>[a[0][0]*Math.cos(f)-a[0][1]*Math.sin(f),a[1][0]*Math.cos(f)-a[1][1]*Math.sin(f)]; // Re(a e^{jf})

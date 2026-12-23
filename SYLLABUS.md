@@ -1,50 +1,40 @@
+# Séminaire doctoral FDTD : syllabus
 
-# Séminaire doctoral — Computational Electromagnetics / FDTD
+Pr Soufiane El Adraoui, Département de Physique, Faculté des Sciences de Tétouan, Université Abdelmalek Essaâdi
 
-## Format retenu
-
-**5 séances × 3 h = 15 h**  
-Support : **JupyterLab / navigateur**  
-Langage : **Python**  
-Reproductibilité : **Git + GitHub**
-
-Le séminaire est construit autour de deux versions parallèles :
-
-- **Version enseignant privée** : extrêmement détaillée, avec dérivations, notes orales, réponses, solutions, erreurs fréquentes et extensions recherche.
-- **Version étudiant GitHub** : synthétique, avec notions essentielles, équations clés, figures, questions de réflexion et accès aux ateliers guidés.
+**4 chapitres, 4 séances de 3 h, 4 ateliers en Python.**
 
 ## Fil directeur
 
-**Physique → Électromagnétisme → Modélisation → FDTD → Python → Validation → GitHub**
+Choisir un modèle, le discrétiser, le faire calculer, le vérifier contre une solution connue, puis seulement l'interpréter.
 
-## Séances
+## Chapitres
 
-1. **De la dérivée à l’onde cylindrique** — phénomènes superposés, modèles et solutions ; P1 différences finies, Taylor ; P2 rotationnels, cellule de Yee, modes, Maxwell 1D, PEC, PMC, Mur ; dispersion, temps physique et numérique ; P3 Maxwell 2D et nappe gaussienne ; P4 source localisée et onde cylindrique ; P5 onde sphérique dans un cube.
-2. **Les milieux et la lame** — types de milieux ; matériau sur la grille ; lame isotrope, absorbante, anisotrope, face à une gaussienne ou une sinusoïde ; rotations de Faraday et de Kerr, autres effets notables.
-3. **Exciter, mesurer, caractériser** — sources, Fourier, réflexion/transmission, paramètres S.
-4. **Ouvrir le domaine numérique** — rappel de Mur (vu en séance 1), PML, CPML, guide d’onde et validation.
-5. **Observer, diffuser, valider** — NF–FF, antennes filaires, champ diffusé, RCS, performance et reproductibilité.
+| | Chapitre | Contenu | Atelier |
+|---|---|---|---|
+| 1 | De la nature à la grille | Phénomènes et modèles ; vérifier et valider ; différences finies ; équations de Maxwell ; cellule de Yee ; condition CFL en 3D, 2D et 1D | Ordres d'erreur, rotationnel et divergence discrets, pas de temps maximal |
+| 2 | Propager une onde en 1D, 2D et 3D | Modes TMz et TEz ; champs d'excitation ; PEC, PMC, Mur ; dispersion ; nappe gaussienne ; onde cylindrique ; onde sphérique | Solveurs 1D et 2D, réflexion aux bords, chronométrage, onde sphérique dans un cube |
+| 3 | Sources, milieux et lame | Types de sources et usages ; types de milieux ; matériau sur la grille ; lame isotrope et absorbante | Trois façons d'injecter une onde ; **problème : R, T et A d'une lame de 0 à 20 GHz, FDTD contre analytique** |
+| 4 | Cristaux et milieux aimantés | Tenseur de permittivité, déviation du faisceau ; rotations de Faraday et de Kerr ; autres effets | Lame anisotrope, hélice de Faraday, rotation de Kerr |
 
-## Ateliers
+## Déroulement d'une séance (180 min)
 
-1. De la dérivée à l’onde cylindrique (P1 à P4).
-2. Une lame face à l’onde : isotrope, absorbante, anisotrope ; approfondissement Faraday et Kerr.
-3. Dalle diélectrique : \(R(f)\), \(T(f)\), conservation et Fabry–Pérot.
-4. Frontières numériques : PEC / ABC / PML-CPML + guide d’onde.
-5. Diffusion et RCS d’une cible canonique.
+| | Chapitre 1 | Chapitre 2 | Chapitre 3 | Chapitre 4 |
+|---|---|---|---|---|
+| Exposé et démonstrations | 74 min | 74 min | 59 min | 52 min |
+| Atelier | 75 min | 75 min | 90 min | 80 min |
+| Pauses de réflexion | 16 min | 16 min | 16 min | 16 min |
+| Pause | 10 min | 10 min | 10 min | 10 min |
+| Bilan | 5 min | 5 min | 5 min | 22 min |
 
-## Rythme recommandé d’une séance
+Une **pause de réflexion** dure 4 minutes : une minute seul, deux minutes à deux, puis en commun. La question n'a pas toujours de réponse unique.
 
-Les séances 1 et 2 alternent exposé et notebook partie par partie ; leur minutage est à la diapositive 2. Pour les séances 3 à 5 :
+## À rendre
 
-- 45 min : cours / concepts
-- 25 min : physique et électromagnétisme
-- 20 min : dérivation
-- 75 min : atelier
-- 15 min : restitution et discussion
+Le problème de l'atelier 3 : le notebook complété, avec une demi-page d'interprétation.
 
-## Référence principale
+## Références
 
-A. Z. Elsherbeni & V. Demir, *The Finite-Difference Time-Domain Method for Electromagnetics with MATLAB Simulations*, 2e éd., SciTech/IET, 2016, ISBN 978-1-61353-175-4.
-
-Le livre source n’est pas dupliqué dans ce pack.
+- A. Z. Elsherbeni et V. Demir, *The Finite-Difference Time-Domain Method for Electromagnetics with MATLAB Simulations*, 2e éd., SciTech/IET, 2016.
+- K. S. Yee, *Numerical solution of initial boundary value problems involving Maxwell's equations in isotropic media*, IEEE Trans. Antennas Propag., 1966.
+- G. Mur, *Absorbing boundary conditions for the finite-difference approximation of the time-domain electromagnetic-field equations*, IEEE Trans. Electromagn. Compat., 1981.

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FDTD, chapitre 4 (étudiant)</title>
+<link rel="stylesheet" href="../vendor/polices.css"><link rel="stylesheet" href="../vendor/deck.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'},options:{enableMenu:false}};</script>
+<script defer src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="scene">
+<section class="slide titre" data-part="Ouverture" data-titre="Cristaux et milieux aimantés"><h1>Cristaux et milieux aimantés</h1><p class="sous">Quand la direction du champ compte</p>
+<p class="auteur">Séminaire doctoral FDTD, chapitre 4<br>Pr Soufiane El Adraoui<br>Département de Physique, Faculté des Sciences de Tétouan</p><div data-demo="couverture"></div></section>
+<section class="slide " data-part="Ouverture" data-titre="Le chapitre en un coup d’œil"><div class="rep">4.0.2</div><h2>Le chapitre en un coup d’œil</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>Partie</th>
+<th>Exposé et démo</th>
+<th>Atelier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Cristaux : tenseur, indice vu, faisceau dévié</td>
+<td>22 min</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Milieux aimantés : Faraday, Kerr, autres effets</td>
+<td>30 min</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td></td>
+<td><em>Pauses de réflexion (4)</em></td>
+<td>16 min</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><em>Pause</em></td>
+<td>10 min</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Bilan du séminaire : votre propre problème</td>
+<td>22 min</td>
+<td></td>
+</tr>
+</tbody>
+</table></section>
+<section class="slide schema" data-part="Ouverture" data-titre="Où en sommes-nous ?"><div class="rep">4.0.3</div><h2>Où en sommes-nous ?</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 250" class="fig" role="img" aria-label="Les quatre chapitres du séminaire" font-family="'Source Sans 3 Variable','Source Sans 3',Arial,sans-serif"><rect x="10" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="28.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">1</text><text x="28.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">De la nature</text><text x="28.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">à la grille</text><text x="28.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">modèle, dérivées,</text><text x="28.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">cellule de Yee, CFL</text><path d="M264.0 125.0 L296.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M296.0 125.0L286.0 120.5L286.0 129.5Z" fill="#5c6b73"/><rect x="300" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="318.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">2</text><text x="318.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">Propager une onde</text><text x="318.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">en 1D, 2D, 3D</text><text x="318.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">excitation, bords,</text><text x="318.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">dispersion, sphère</text><path d="M554.0 125.0 L586.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M586.0 125.0L576.0 120.5L576.0 129.5Z" fill="#5c6b73"/><rect x="590" y="14" width="252" height="222" rx="6" fill="#e9f0f1"/><text x="608.0" y="58.0" text-anchor="start" fill="#9b2c3f" font-size="32" font-weight="700">3</text><text x="608.0" y="100.0" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">Sources, milieux</text><text x="608.0" y="126.8" text-anchor="start" fill="#1b2733" font-size="22" font-weight="700">et lame</text><text x="608.0" y="176.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">signal, isotrope,</text><text x="608.0" y="198.0" text-anchor="start" fill="#5c6b73" font-size="18" font-weight="400">absorbant, R T A</text><path d="M844.0 125.0 L876.0 125.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M876.0 125.0L866.0 120.5L866.0 129.5Z" fill="#5c6b73"/><rect x="880" y="14" width="252" height="222" rx="6" fill="#0e4a56"/><text x="898.0" y="58.0" text-anchor="start" fill="#fff" font-size="32" font-weight="700">4</text><text x="898.0" y="100.0" text-anchor="start" fill="#fff" font-size="22" font-weight="700">Cristaux et</text><text x="898.0" y="126.8" text-anchor="start" fill="#fff" font-size="22" font-weight="700">milieux aimantés</text><text x="898.0" y="176.0" text-anchor="start" fill="#d5e4e7" font-size="18" font-weight="400">anisotropie,</text><text x="898.0" y="198.0" text-anchor="start" fill="#d5e4e7" font-size="18" font-weight="400">Faraday, Kerr</text></svg></section>
+<section class="slide " data-part="Cristaux" data-titre="Anisotrope : un tenseur"><div class="rep">4.1.1</div><h2>Anisotrope : un tenseur</h2><p>$$\begin{pmatrix}D_x\\D_y\end{pmatrix}=\varepsilon_0\begin{pmatrix}\varepsilon_{xx}&amp;\varepsilon_{xy}\\\varepsilon_{xy}&amp;\varepsilon_{yy}\end{pmatrix}\begin{pmatrix}E_x\\E_y\end{pmatrix}$$</p>
+<ul>
+<li>TM$_z$ ne voit que $\varepsilon_{zz}$ ; TE$_z$ voit $\varepsilon_{xx}$, $\varepsilon_{yy}$, $\varepsilon_{xy}$.</li>
+<li>Deux polarisations, deux indices : la <strong>biréfringence</strong>.</li>
+<li>Axes tournés de $\theta$ : $\bar{\bar\varepsilon}=\mathbf R\,\mathrm{diag}(\varepsilon_1,\varepsilon_2)\,\mathbf R^{\mathsf T}$.</li>
+</ul>
+<p class="q">Deux quantités ne dépendent pas de θ. Lesquelles ?</p></section>
+<section class="slide schema cote" data-part="Cristaux" data-titre="L’énergie ne suit pas les fronts d’onde"><div class="rep">4.1.2</div><h2>L’énergie ne suit pas les fronts d’onde</h2><div class="duo"><div><p>À incidence normale, $D_x=0$ :</p>
+<p>$$\varepsilon_{xx}E_x+\varepsilon_{xy}E_y=0$$</p>
+<p>Un champ $E_x$ apparaît, donc l’énergie part de travers :</p>
+<p>$$\boxed{\tan\alpha=\frac{\varepsilon_{xy}}{\varepsilon_{xx}}}\qquad n^2=\varepsilon_{yy}-\frac{\varepsilon_{xy}^2}{\varepsilon_{xx}}$$</p></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" class="fig" role="img" aria-label="Champs et directions dans une lame anisotrope à incidence normale" font-family="'Source Sans 3 Variable','Source Sans 3',Arial,sans-serif"><rect x="250" y="40" width="330" height="340" fill="#e9f0f1"/><path d="M270.0 50.0 L270.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M308.0 50.0 L308.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M346.0 50.0 L346.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M384.0 50.0 L384.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M422.0 50.0 L422.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M460.0 50.0 L460.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M498.0 50.0 L498.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M536.0 50.0 L536.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M574.0 50.0 L574.0 370.0" fill="none" stroke="#b9ccd1" stroke-width="1.5" stroke-linejoin="round"/><path d="M60.0 310.0 L248.0 310.0" fill="none" stroke="#0e4a56" stroke-width="6"/><path d="M248.0 310.0L238.0 305.5L238.0 314.5Z" fill="#0e4a56"/><text x="150.0" y="340.0" text-anchor="middle" fill="#0e4a56" font-size="19" font-weight="600">faisceau incident</text><path d="M250.0 310.0 L578.0 169.6" fill="none" stroke="#9b2c3f" stroke-width="6"/><path d="M578.0 169.6L567.0 169.4L570.5 177.6Z" fill="#9b2c3f"/><path d="M580.0 168.6 L770.0 168.6" fill="none" stroke="#0e4a56" stroke-width="6"/><path d="M770.0 168.6L760.0 164.1L760.0 173.1Z" fill="#0e4a56"/><text x="680.0" y="152.6" text-anchor="middle" fill="#0e4a56" font-size="19" font-weight="600">faisceau transmis</text><path d="M250.0 310.0 L580.0 310.0" fill="none" stroke="#5c6b73" stroke-width="1.6" stroke-dasharray="6 6" stroke-linejoin="round"/><text x="470.0" y="334.0" text-anchor="middle" fill="#5c6b73" font-size="21" font-weight="400" font-style="italic">k</text><text x="400.0" y="212.0" text-anchor="end" fill="#9b2c3f" font-size="20" font-weight="700">énergie</text><text x="345.0" y="299.0" text-anchor="middle" fill="#9b2c3f" font-size="22" font-weight="400" font-style="italic">α</text><path d="M604.0 310.0 L604.0 176.6" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M604.0 176.6L599.5 186.6L608.5 186.6Z" fill="#5c6b73"/><text x="616.0" y="255.3" text-anchor="start" fill="#1b2733" font-size="20" font-weight="600">d tan α</text><text x="415.0" y="404.0" text-anchor="middle" fill="#5c6b73" font-size="18" font-weight="400" font-style="italic">fronts d’onde parallèles aux faces</text></svg></div></section>
+<section class="slide " data-part="Cristaux" data-titre="Un faisceau dans la lame anisotrope"><div class="rep">4.1.3</div><h2>Un faisceau dans la lame anisotrope</h2><div data-demo="lameani"></div></section>
+<section class="slide reflexion" data-part="Cristaux" data-titre="Une onde peut-elle aller dans deux directions à la fois ?"><div class="rep">Pause de réflexion 1</div><h2>Une onde peut-elle aller dans deux directions à la fois ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide mission" data-part="Cristaux" data-titre="À vous : missions 4.2 à 4.5"><div class="rep">4.1.5</div><h2>À vous : missions 4.2 à 4.5</h2><p class="duree">10 min de reprise, puis 35 min · atelier 4, parties A et B</p>
+
+<p>D’abord, reprendre son solveur du chapitre 3 et relancer ses contrôles (mission 4.1).</p>
+<ol>
+<li>Trouver quelle composante du tenseur l’onde « voit ».</li>
+<li>Écrire le tenseur dans les axes de la grille.</li>
+<li>Prévoir, puis mesurer, le décalage du faisceau.</li>
+<li>Comparer les trois lames sur une même figure.</li>
+</ol>
+<p class="q">Prédiction : le faisceau ressort-il incliné, décalé, ou les deux ?</p></section>
+<section class="slide schema" data-part="Milieux aimantés" data-titre="Un champ magnétique brise la symétrie"><div class="rep">4.2.1</div><h2>Un champ magnétique brise la symétrie</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 300" class="fig" role="img" aria-label="Une polarisation rectiligne est la somme de deux polarisations circulaires" font-family="'Source Sans 3 Variable','Source Sans 3',Arial,sans-serif"><circle cx="130" cy="140" r="88" fill="none" stroke="#cdd7da" stroke-width="2"/><path d="M130.0 140.0 L197.4 83.4" fill="none" stroke="#9b2c3f" stroke-width="5"/><path d="M197.4 83.4L186.8 86.5L192.6 93.3Z" fill="#9b2c3f"/><path d="M130.0 52.0 L133.1 52.1 L136.1 52.2 L139.2 52.5 L142.2 52.9 L145.3 53.3 L148.3 53.9 L151.3 54.6 L154.3 55.4 L157.2 56.3 L160.1 57.3 L163.0 58.4 L165.8 59.6 L168.6 60.9 L171.3 62.3 L174.0 63.8 L176.6 65.4 L179.2 67.0 L181.7 68.8 L184.2 70.7 L186.6 72.6 L188.9 74.6 L191.1 76.7 L193.3 78.9 L195.4 81.1 L197.4 83.4" fill="none" stroke="#9b2c3f" stroke-width="3" stroke-linejoin="round"/><text x="130.0" y="268.0" text-anchor="middle" fill="#9b2c3f" font-size="19" font-weight="600">circulaire droite, n₊</text><text x="268.0" y="150.0" text-anchor="middle" fill="#5c6b73" font-size="34" font-weight="400">+</text><circle cx="400" cy="140" r="88" fill="none" stroke="#cdd7da" stroke-width="2"/><path d="M400.0 140.0 L332.6 83.4" fill="none" stroke="#a37a24" stroke-width="5"/><path d="M332.6 83.4L337.4 93.3L343.2 86.5Z" fill="#a37a24"/><path d="M400.0 52.0 L396.9 52.1 L393.9 52.2 L390.8 52.5 L387.8 52.9 L384.7 53.3 L381.7 53.9 L378.7 54.6 L375.7 55.4 L372.8 56.3 L369.9 57.3 L367.0 58.4 L364.2 59.6 L361.4 60.9 L358.7 62.3 L356.0 63.8 L353.4 65.4 L350.8 67.0 L348.3 68.8 L345.8 70.7 L343.4 72.6 L341.1 74.6 L338.9 76.7 L336.7 78.9 L334.6 81.1 L332.6 83.4" fill="none" stroke="#a37a24" stroke-width="3" stroke-linejoin="round"/><text x="400.0" y="268.0" text-anchor="middle" fill="#a37a24" font-size="19" font-weight="600">circulaire gauche, n₋</text><text x="538.0" y="150.0" text-anchor="middle" fill="#5c6b73" font-size="34" font-weight="400">=</text><path d="M670.0 228.0 L670.0 52.0" fill="none" stroke="#0e4a56" stroke-width="5"/><path d="M670.0 52.0L665.5 62.0L674.5 62.0Z" fill="#0e4a56"/><text x="670.0" y="268.0" text-anchor="middle" fill="#0e4a56" font-size="19" font-weight="600">rectiligne</text><text x="800.0" y="150.0" text-anchor="middle" fill="#5c6b73" font-size="19" font-weight="400" font-style="italic">si n₊ ≠ n₋</text><path d="M860.0 144.0 L900.0 144.0" fill="none" stroke="#5c6b73" stroke-width="2"/><path d="M900.0 144.0L890.0 139.5L890.0 148.5Z" fill="#5c6b73"/><circle cx="1020" cy="140" r="88" fill="none" stroke="#cdd7da" stroke-width="2"/><path d="M1020.0 228.0 L1020.0 52.0" fill="none" stroke="#5c6b73" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round"/><path d="M969.5 212.1 L1070.5 67.9" fill="none" stroke="#0e4a56" stroke-width="5"/><path d="M1070.5 67.9L1061.0 73.6L1068.4 78.7Z" fill="#0e4a56"/><text x="1040.0" y="88.0" text-anchor="middle" fill="#9b2c3f" font-size="23" font-weight="400" font-style="italic">β</text><text x="1020.0" y="268.0" text-anchor="middle" fill="#0e4a56" font-size="19" font-weight="600">rectiligne, tournée</text></svg><p>Une vibration rectiligne est la somme de <strong>deux vibrations circulaires</strong>. Dans un milieu aimanté, elles n’ont pas le même indice :</p>
+<p>$$\boxed{\theta(z)=\beta z\qquad\beta=\frac{\omega}{2c}(n_+-n_-)}\qquad\qquad\text{Faraday : }\ \theta=V\,B_0\,L$$</p></section>
+<section class="slide " data-part="Milieux aimantés" data-titre="Un vecteur qui décrit une hélice"><div class="rep">4.2.2</div><h2>Un vecteur qui décrit une hélice</h2><div data-demo="helice"></div></section>
+<section class="slide " data-part="Milieux aimantés" data-titre="À la réflexion : l’effet Kerr"><div class="rep">4.2.3</div><h2>À la réflexion : l’effet Kerr</h2><div data-demo="kerr"></div></section>
+<section class="slide reflexion" data-part="Milieux aimantés" data-titre="Superposés, ou couplés ?"><div class="rep">Pause de réflexion 2</div><h2>Superposés, ou couplés ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide dense" data-part="Milieux aimantés" data-titre="D’autres effets notables"><div class="rep">4.2.5</div><h2>D’autres effets notables</h2><table>
+<thead>
+<tr>
+<th>Effet</th>
+<th>Ce qui se passe</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biréfringence</td>
+<td>deux polarisations, deux indices</td>
+<td>lames quart d’onde</td>
+</tr>
+<tr>
+<td>Activité optique</td>
+<td>rotation, annulée au retour</td>
+<td>doser le sucre</td>
+</tr>
+<tr>
+<td>Faraday</td>
+<td>rotation $\propto B_0$, doublée au retour</td>
+<td>isolateurs</td>
+</tr>
+<tr>
+<td>Kerr magnéto-optique</td>
+<td>rotation à la réflexion</td>
+<td>domaines magnétiques</td>
+</tr>
+<tr>
+<td>Pockels</td>
+<td>biréfringence $\propto E$</td>
+<td>modulateurs rapides</td>
+</tr>
+<tr>
+<td>Kerr électro-optique</td>
+<td>biréfringence $\propto E^2$</td>
+<td>optique non linéaire</td>
+</tr>
+<tr>
+<td>Cotton-Mouton</td>
+<td>biréfringence $\propto B_0^2$, champ transverse</td>
+<td>plasmas</td>
+</tr>
+<tr>
+<td>Photoélasticité</td>
+<td>biréfringence sous contrainte</td>
+<td>contraintes mécaniques</td>
+</tr>
+</tbody>
+</table></section>
+<section class="slide mission" data-part="Milieux aimantés" data-titre="À vous : missions 4.6 à 4.8"><div class="rep">4.2.6</div><h2>À vous : missions 4.6 à 4.8</h2><p class="duree">35 min · atelier 4, partie C</p>
+
+<ol>
+<li>Prévoir la rotation de Faraday par mètre, et la comparer au calcul FDTD.</li>
+<li>Tracer l’hélice en 3D, puis inverser le champ magnétique.</li>
+<li>Calculer la rotation de Kerr pour un milieu transparent, puis absorbant.</li>
+</ol>
+<p class="q">Prédiction : un milieu aimanté parfaitement transparent fait-il tourner la polarisation réfléchie ?</p></section>
+<section class="slide reflexion" data-part="Bilan" data-titre="Jusqu’où compliquer le modèle ?"><div class="rep">Pause de réflexion 3</div><h2>Jusqu’où compliquer le modèle ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide reflexion" data-part="Bilan" data-titre="Qui répond du code ?"><div class="rep">Pause de réflexion 4</div><h2>Qui répond du code ?</h2><button class="minuteur" data-s="240" type="button">4:00</button><p class="consigne">Une minute seul, deux minutes à deux, puis en commun.<br>Cherchez l’argument le plus fort <b>contre</b> votre propre position.</p></section>
+<section class="slide " data-part="Bilan" data-titre="À retenir"><div class="rep">4.3.3</div><h2>À retenir</h2><ul>
+<li>Anisotrope : l’indice dépend de la <strong>polarisation</strong>, et l’énergie peut s’écarter de $\mathbf k$.</li>
+<li>Sur la grille : mettre $\mathbf D$ à jour, puis $\mathbf E=\bar{\bar\varepsilon}^{-1}\mathbf D$, avec un couplage <strong>symétrique</strong>.</li>
+<li>Milieu aimanté : la polarisation décrit une <strong>hélice</strong>.</li>
+<li>Faraday double au retour ; l’activité optique s’annule.</li>
+<li>Kerr : une rotation à la réflexion.</li>
+<li>Un modèle général doit redonner le cas particulier déjà vérifié.</li>
+</ul>
+<p><strong>Pour clore le séminaire</strong> : présenter en 2 minutes le milieu, la source et le test de vérification de votre propre problème.</p></section>
+</div>
+<div id="barre"><button id="av" aria-label="Diapositive précédente">◀</button><button id="ap" aria-label="Diapositive suivante">▶</button><span id="parties"></span><span id="num"></span><span id="aide">G : sommaire · F : plein écran</span></div>
+<nav id="sommaire" aria-label="Sommaire"></nav>
+
+<script src="../vendor/sims.js"></script><script src="../vendor/deck.js"></script></body></html>
